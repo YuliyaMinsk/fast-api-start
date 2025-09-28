@@ -10,10 +10,11 @@
 
 from fastapi import FastAPI, status
 from pydantic import BaseModel, Field
+from datetime import datetime, timezone
 
 app = FastAPI(title="FastAPI Start - Tasks")
 
-class Book(BaseModel):
+class BookCreate(BaseModel):
   title: str = Field(..., min_length=1, max_length=100, description="Название книги")
   author: str = Field(..., min_length=1, max_length=100, description="Автор книги")
   pages: int = Field(..., gt=0, le=1000, description="Количество страниц (> 0)")
@@ -29,12 +30,24 @@ class Book(BaseModel):
     }
   }
 
+class BookRead(BookCreate):
+  id: int
+  create_at: datetime
+
 @app.post(
   "/books/",
-  response_model=Book,
+  response_model=BookRead,
   status_code=status.HTTP_201_CREATED,
   summary="Создать книгу",
-  description="Принимает JSON с полями title, author, pages и возвращает его обратно." 
+  description="Принимает JSON с полями title, author, pages и возвращает его обратно.",
+  tags=["books"] # группировка в Swagger
 )
-def create_book(book: Book) -> Book:
-  return book
+def create_book(book: BookCreate) -> BookRead:
+  created_book = BookRead(
+    id = 1,
+    title=book.title,
+    author=book.author,
+    pages=book.pages,
+    create_at=datetime.now(timezone.utc),
+  )
+  return created_book
