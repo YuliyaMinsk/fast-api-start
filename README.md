@@ -31,6 +31,13 @@ uvicorn tasks.task_1_basic_model:app --reload
 👉 http://127.0.0.1:8000/docs
 
 
+## Запуск тестов
+
+```bash
+pytest -q
+```
+
+
 ## Выход из окружения
 
 ```bash

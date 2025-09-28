@@ -32,7 +32,7 @@ class BookCreate(BaseModel):
 
 class BookRead(BookCreate):
   id: int
-  create_at: datetime
+  created_at: datetime
 
 @app.post(
   "/books/",
@@ -48,6 +48,6 @@ def create_book(book: BookCreate) -> BookRead:
     title=book.title,
     author=book.author,
     pages=book.pages,
-    create_at=datetime.now(timezone.utc),
+    created_at=datetime.now(timezone.utc),
   )
   return created_book
